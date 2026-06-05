@@ -69,6 +69,14 @@ function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
         console.log(`Placing ${getActivePlayer().name}'s token into row: ${row} column: ${column}`);
         board.selectCell(row, column, getActivePlayer().token);
 
+        const gameState = checkWinner();
+        if(gameState === "draw"){
+            console.log("DRAW");
+            return;
+        } else if(gameState !== null){
+            console.log(`${getActivePlayer().name} won`);
+            return;
+        }
         switchActivePlayer();
         printNewRound();
     }

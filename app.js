@@ -39,7 +39,7 @@ function Cell(){
     return {addToken, getValue, }
 }
 
-function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
+function GameController(playerOneName = "Player 1 (O)", playerTwoName = "Player 2 (X)"){
     const board = GameBoard();
 
     const players = [
@@ -83,7 +83,7 @@ function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
 
     const checkWinner = () =>{
 
-        const b = board.map((row) =>
+        const b = board.getBoard().map((row) =>
         row.map((cell) => cell.getValue())
         );
 
@@ -107,7 +107,7 @@ function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
             if(win) return line[0];
         }
 
-        const getAvailableCells = board.flat().filter((cell) => cell.getValue() === " ");
+        const getAvailableCells = board.getBoard().flat().filter((cell) => cell.getValue() === " ");
         
         if(getAvailableCells.length){
             return null;

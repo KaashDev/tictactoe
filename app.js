@@ -73,8 +73,39 @@ function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
         printNewRound();
     }
 
-    const winGame = () =>{
+    const checkWinner = () =>{
 
+        const b = board.map((row) =>
+        row.map((cell) => cell.getValue())
+        );
+
+        const lines = [
+            //Rows
+            b[0], b[1], b[2],
+
+            //Columns
+            [b[0][0], b[1][0], b[2][0]], 
+            [b[0][1], b[1][1], b[2][1]], 
+            [b[0][2], b[1][2], b[2][2]],
+
+            //Diagonals  
+            [b[0][0], b[1][1], b[2][2]], 
+            [b[0][2], b[1][1], b[2][0]],
+        ]
+
+        for(const line of lines){
+            if(line[0] === " ") continue;
+            const win = line.every(cell => cell === line[0]);
+            if(win) return line[0];
+        }
+
+        const getAvailableCells = board.flat().filter((cell) => cell.getValue() === " ");
+        
+        if(getAvailableCells.length){
+            return null;
+        } else {
+            return "draw";
+        }
     }
 
     printNewRound();

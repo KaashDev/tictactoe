@@ -24,7 +24,15 @@ function GameBoard(){
         console.log(boardWithCellValues);
     }
 
-    return { getBoard, selectCell, printBoard, }
+    const resetBoard = () =>{
+        for(let i = 0; i < rows; i++){
+        for(let j = 0; j < columns; j++){
+            board[i][j].addToken(" ");
+        }
+    }
+    }
+
+    return { getBoard, selectCell, printBoard, resetBoard, }
 }
 
 function Cell(){
@@ -118,9 +126,14 @@ function GameController(playerOneName = "Player 1 (O)", playerTwoName = "Player 
         }
     }
 
+    const resetGame = () => {
+        board.resetBoard();
+        activePlayer = players[0];
+    }
+
     printNewRound();
 
-    return { playRound, getActivePlayer, getBoard:board.getBoard, checkWinner, getPlayers}
+    return { playRound, getActivePlayer, getBoard:board.getBoard, checkWinner, getPlayers, resetGame, }
 }
 
 function ScreenController() {
@@ -141,8 +154,9 @@ function ScreenController() {
     function clickHandler(e){
         const selectedRow = parseInt(e.target.dataset.row);
         const selectedColumn = parseInt(e.target.dataset.column);
+        const stillPlaying = game.checkWinner() === null ? true : false ;
 
-        if(game.getBoard()[selectedRow][selectedColumn].getValue() === " "){
+        if(game.getBoard()[selectedRow][selectedColumn].getValue() === " " && stillPlaying){
             game.playRound(selectedRow, selectedColumn);
             updateScreen();
         }
@@ -171,7 +185,14 @@ function ScreenController() {
         }
     }
 
+    const reset = document.querySelector(".reset");
+    reset.addEventListener("click", () =>{
+        game.resetGame();
+        updateScreen();
+    });
+
     updateScreen();
 }
 
 const screenController = ScreenController();
+

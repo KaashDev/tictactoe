@@ -176,6 +176,7 @@ function ScreenController() {
         }
         else{
             gameStateText.textContent = `${game.getPlayers().find(player => player.token === winner).name} wins`;
+            gameStateText.classList.add("greenfn");
         }
         
 
@@ -189,6 +190,8 @@ function ScreenController() {
     reset.addEventListener("click", () =>{
         game.resetGame();
         updateScreen();
+        const gameStateText = document.querySelector(".game-state-text");
+        gameStateText.classList.remove("greenfn");
     });
 
     updateScreen();

@@ -1,3 +1,8 @@
+body{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .container{
     display: flex;
     justify-content: center;
@@ -8,11 +13,16 @@
     border:1px solid black;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    width: 235px;
+    width: 231px;
 }
 
 .game-cell{
     border: 1px solid black;
     width: 75px;
     height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 40px;
 }

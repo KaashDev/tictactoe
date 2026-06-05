@@ -53,6 +53,8 @@ function GameController(playerOneName = "Player 1 (O)", playerTwoName = "Player 
         }        
     ]
 
+    const getPlayers = () => players;
+
     let activePlayer = players[0];
     const getActivePlayer = () => activePlayer;
 
@@ -118,7 +120,7 @@ function GameController(playerOneName = "Player 1 (O)", playerTwoName = "Player 
 
     printNewRound();
 
-    return { playRound, getActivePlayer, getBoard:board.getBoard, }
+    return { playRound, getActivePlayer, getBoard:board.getBoard, checkWinner, getPlayers}
 }
 
 function ScreenController() {
@@ -140,13 +142,28 @@ function ScreenController() {
         const selectedRow = parseInt(e.target.dataset.row);
         const selectedColumn = parseInt(e.target.dataset.column);
 
-        game.playRound(selectedRow, selectedColumn);
-        updateScreen();
+        if(game.getBoard()[selectedRow][selectedColumn].getValue() === " "){
+            game.playRound(selectedRow, selectedColumn);
+            updateScreen();
+        }
     }
 
     const updateScreen = () =>{
         const board = game.getBoard().flat();
         const activePlayer = game.getActivePlayer();
+        const gameStateText = document.querySelector(".game-state-text");
+
+        const winner = game.checkWinner();
+        if(winner === null){
+            gameStateText.textContent = `${activePlayer.name}'s turn`;
+        }
+        else if(winner === "draw"){
+            gameStateText.textContent = winner;
+        }
+        else{
+            gameStateText.textContent = `${game.getPlayers().find(player => player.token === winner).name} wins`;
+        }
+        
 
         const gameCells = document.querySelectorAll(".game-cell");
         for(let i = 0; i < 9; i++){

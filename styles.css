@@ -1,0 +1,18 @@
+.container{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.game-board{
+    border:1px solid black;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 235px;
+}
+
+.game-cell{
+    border: 1px solid black;
+    width: 75px;
+    height: 75px;
+}

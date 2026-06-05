@@ -121,4 +121,40 @@ function GameController(playerOneName = "Player 1 (O)", playerTwoName = "Player 
     return { playRound, getActivePlayer, getBoard:board.getBoard, }
 }
 
-const game = GameController();
+function ScreenController() {
+    const game = GameController();
+    const gameBoard = document.querySelector(".game-board");
+
+    for(let i = 0; i < 3; i++){
+        for(let j = 0; j < 3; j++){
+            const gameCell = document.createElement("div");
+            gameCell.classList.add("game-cell");
+            gameCell.setAttribute("data-column", j);
+            gameCell.setAttribute("data-row", i);
+            gameCell.addEventListener("click", clickHandler);
+            gameBoard.appendChild(gameCell);
+        }
+    }
+
+    function clickHandler(e){
+        const selectedRow = parseInt(e.target.dataset.row);
+        const selectedColumn = parseInt(e.target.dataset.column);
+
+        game.playRound(selectedRow, selectedColumn);
+        updateScreen();
+    }
+
+    const updateScreen = () =>{
+        const board = game.getBoard().flat();
+        const activePlayer = game.getActivePlayer();
+
+        const gameCells = document.querySelectorAll(".game-cell");
+        for(let i = 0; i < 9; i++){
+            gameCells[i].textContent = board[i].getValue(); 
+        }
+    }
+
+    updateScreen();
+}
+
+const screenController = ScreenController();

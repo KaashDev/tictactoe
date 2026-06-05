@@ -38,3 +38,48 @@ function Cell(){
 
     return {addToken, getValue, }
 }
+
+function GameController(playerOneName = "Player 1", playerTwoName = "Player 2"){
+    const board = GameBoard();
+
+    const players = [
+        {
+            name:playerOneName,
+            token: "O"
+        },
+        {
+            name:playerTwoName,
+            token: "X"
+        }        
+    ]
+
+    let activePlayer = players[0];
+    const getActivePlayer = () => activePlayer;
+
+    const switchActivePlayer = () =>{
+        activePlayer = activePlayer === players[0] ? players[1] : players[0];
+    }
+
+    const printNewRound = () =>{
+        board.printBoard();
+        console.log(`${getActivePlayer().name}'s turn`);
+    }
+
+    const playRound = (row, column) =>{
+        console.log(`Placing ${getActivePlayer().name}'s token into row: ${row} column: ${column}`);
+        board.selectCell(row, column, getActivePlayer().token);
+
+        switchActivePlayer();
+        printNewRound();
+    }
+
+    const winGame = () =>{
+
+    }
+
+    printNewRound();
+
+    return { playRound, getActivePlayer, getBoard:board.getBoard, }
+}
+
+const game = GameController();

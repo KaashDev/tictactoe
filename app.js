@@ -26,3 +26,15 @@ function GameBoard(){
 
     return { getBoard, selectCell, printBoard, }
 }
+
+function Cell(){
+    let value = " ";
+
+    const addToken = (player) =>{
+        value = player;
+    }
+
+    const getValue = () => value;
+
+    return {addToken, getValue, }
+}
